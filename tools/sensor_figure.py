@@ -21,6 +21,10 @@ for t,v,pts,side,y in L:
     text+=f'<text x="{tx}" y="{y-12}" text-anchor="{a}">{t}</text>'
     lines+=f'<path d="M{x0} {y}H{x1}'+"".join((f"L{x:.1f} {yy:.1f}" if i==0 else f"M{x1} {y}L{x:.1f} {yy:.1f}") for i,(x,yy) in enumerate(q))+'"/>'
     dots+="".join(f'<circle cx="{x:.1f}" cy="{yy:.1f}" r="8"/>' for x,yy in q)
-o+=f'<g fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".75">{lines}</g><g fill="none" stroke="#d9480f" stroke-width="2">{lines}</g><g fill="#d9480f" stroke="#fff" stroke-width="3">{dots}</g><g font-size="27" font-weight="600" fill="#17302e">{text}</g>'
+ux,uy=X["front"]+330*k,Y+1195*k   # somewhere on the base: the exact places are not known, therefore a ring
+text+=f'<text x="40" y="{uy-12:.0f}">Ultrasonic sensors, in the base</text>'
+lines+=f'<path d="M40 {uy:.1f}H{ux-9:.1f}"/>'
+ring=f'<circle cx="{ux:.1f}" cy="{uy:.1f}" r="9" fill="none" stroke="#d9480f" stroke-width="3"/>'
+o+=f'<g fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".75">{lines}</g><g fill="none" stroke="#d9480f" stroke-width="2">{lines}</g><g fill="#d9480f" stroke="#fff" stroke-width="3">{dots}</g>{ring}<g font-size="27" font-weight="600" fill="#17302e">{text}</g>'
 o+=f'<g font-size="23" fill="#4c6260" text-anchor="middle"><text x="{X["front"]+585*k}" y="990">Front</text><text x="{X["back"]+520*k}" y="990">Rear</text></g></svg>'
 open(S+"g2-sensors.svg","w").write(o)
