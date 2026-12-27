@@ -24,7 +24,7 @@
     <h1>A humanoid robot for hospital work</h1>
     <p class="lead">It guides patients to the scanner, brings samples to the laboratory, prepares the operating room and hands over sterile packs.</p>
     <p>AutonOHM is the robotics team of Technische Hochschule Nürnberg. We are preparing for the Healthcare Challenge at RoboCup 2027.</p>
-    <p><a class="button" href="#perception">How it perceives people</a></p>
+    <p><a class="button" href="#perception">Perception</a></p>
   </div>
   <figure>
     <img src="assets/hero.jpg" width="1440" height="900" alt="Rendering of the humanoid robot in the waiting area of a hospital, chairs in the background">
@@ -32,11 +32,11 @@
   </figure>
 </section>
 
-<p class="note"><strong>Where we are:</strong> all results on this page come from our simulation. The pictures are illustrations made from 3D models, not photos. The transfer to the real robot has begun; we will add its results here.</p>
+<p class="note">All results on this page come from our simulation, and the pictures are rendered from 3D models. We have started to move the software to the real robot.</p>
 
 <section id="tasks">
-  <h2>Four tasks, one robot</h2>
-  <p class="intro">The challenge takes place in a model hospital with a reception, a scanning room, a laboratory and an operating room. We solve all four tasks with the same robot and without special tools fixed to the furniture.</p>
+  <h2>The four tasks</h2>
+  <p class="intro">The challenge takes place in a model hospital with a reception, a scanning room, a laboratory and an operating room. We use the same robot for all four tasks and fix no special tools to the furniture.</p>
   <figure class="wide">
     <img src="assets/arena.jpg" width="1440" height="1035" loading="lazy" alt="Model hospital from above with scanning room, operating room, corridor, waiting area and laboratory">
     <figcaption>The model hospital: scanning room at the top left, operating room in front of it, corridor in the middle, waiting area with the robot on the right, laboratory at the front.</figcaption>
@@ -88,7 +88,7 @@
       <figcaption>The AgiBot G2 (rendering of the manufacturer's 3D model).</figcaption>
     </figure>
   </div>
-  <h3 id="sensors">Sensors and what we use them for</h3>
+  <h3 id="sensors">Sensors</h3>
   <figure class="wide">
     <img src="assets/g2-sensors.svg" loading="lazy" width="1720" height="1010" alt="Front and rear view of the AgiBot G2 with lines to its sensors: RGB-D camera, stereo camera and three fisheye cameras in the head, RGB-D cameras at both wrists, 3D lidars at the front and rear of the base, ultrasonic sensors in the base">
   </figure>
@@ -102,7 +102,7 @@
     <tr><th scope="row">Microphones</th><td>Built into the robot</td><td>–</td><td>Talking with patients and staff</td></tr>
     </tbody>
   </table></div>
-  <p class="after">The robot also has a stereo camera in the head and eight ultrasonic sensors in the base, which we do not use yet. Ultrasound also detects glass walls, which lidars and cameras easily miss.</p>
+  <p class="after">The robot also has a stereo camera in the head and eight ultrasonic sensors in the base, which we do not use yet. Ultrasound can also detect glass walls, which lidars and cameras easily miss.</p>
 </section>
 
 <section id="perception">
@@ -119,13 +119,13 @@
   <p>A tracker follows each person with the lidar for up to 20 seconds after they have left the camera view.</p>
   <h3 class="gap">Items and surfaces</h3>
   <dl class="rules plain">
-    <div><dt>Items</dt><dd>The depth image shows the tabletop as a plane. Whatever stands out is measured and recognised by its size and shape</dd></div>
-    <div><dt>Labels</dt><dd>The wrist camera reads the print on sterile packs, so packs that look alike are not mixed up</dd></div>
+    <div><dt>Items</dt><dd>The robot finds the tabletop in the depth image, then measures what stands on it and recognises it by size and shape</dd></div>
+    <div><dt>Labels</dt><dd>The wrist camera reads the labels printed on the sterile packs</dd></div>
     <div><dt>Check</dt><dd>The camera checks whether surfaces are clean, the load is complete and the patient's shoes are off</dd></div>
   </dl>
   <h3 class="gap">Map and position</h3>
 
-      <p>The robot explores an unknown building on its own and draws a map with its lidars. Later it finds its position on this map and compares it with what it sees at floor and shoulder height. This way it notices tabletops as well as chair legs.</p>
+      <p>The robot explores an unknown building on its own and maps it with its lidars. Later it finds its position on this map. It uses the lidar data near the floor and at shoulder height, so it notices chair legs as well as tabletops.</p>
       <p>The noise of real lidars makes doors look narrower than they are. We simulate this noise and filter it, so that the robot still passes through doors.</p>
   <h3 class="gap">Accuracy</h3>
   <p>Measured in simulation, where the true positions are known:</p>
@@ -153,7 +153,7 @@
 
 <section id="software">
   <h2>Software</h2>
-  <p class="intro">Our software is based on ROS 2. The table shows which packages we use and what we develop ourselves.</p>
+  <p class="intro">Our software is based on ROS 2.</p>
   <ol class="flow">
     <li><b>Order</b>The hospital's control system asks for a job, for example “guide the patient to the CT”.</li>
     <li><b>Plan</b>A behaviour tree splits the job into steps and reacts if one fails.</li>
@@ -179,7 +179,6 @@
 
 <section id="packages">
   <h2>Open-source packages we use</h2>
-  <p class="intro">ROS packages and other software we use, with their licences.</p>
   <div class="scroll"><table>
     <thead><tr><th scope="col">ROS package</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
     <tbody>
@@ -216,16 +215,16 @@
 
 <section id="results">
   <h2>Results in simulation</h2>
-  <p class="intro">Times of single complete runs in December 2026, in real time.</p>
+  <p class="intro">The times are from single complete runs in December 2026. The simulation runs in real time.</p>
   <div class="scroll"><table>
     <thead><tr><th scope="col">Run</th><th scope="col">Time (min:s)</th><th scope="col">What happened</th></tr></thead>
     <tbody>
-    <tr><th scope="row">Task 1</th><td>6:07 to 7:56</td><td>Patient registered by speech and guided to the scanner</td></tr>
-    <tr><th scope="row">Task 2, trolley</th><td>5:56</td><td>Three items loaded and pushed to the laboratory</td></tr>
-    <tr><th scope="row">Task 2, wheelchair</th><td>2:58 to 3:37</td><td>Patient pushed to the destination</td></tr>
-    <tr><th scope="row">Task 3</th><td>6:54</td><td>Two worktops wiped, tray prepared; with sensor noise and wheel slip</td></tr>
-    <tr><th scope="row">Task 4</th><td>5:32 to 5:50</td><td>Packs handed over on spoken request</td></tr>
-    <tr><th scope="row">All five orders</th><td>14:07</td><td>Completed in one session through the Hospital Controller; steps that had no skill at that time were confirmed automatically</td></tr>
+    <tr><th scope="row">Task 1</th><td>6:07 to 7:56</td><td>The robot registered the patient by speech and guided them to the scanner</td></tr>
+    <tr><th scope="row">Task 2, trolley</th><td>5:56</td><td>It loaded three items and pushed them to the laboratory</td></tr>
+    <tr><th scope="row">Task 2, wheelchair</th><td>2:58 to 3:37</td><td>It pushed the patient to the destination</td></tr>
+    <tr><th scope="row">Task 3</th><td>6:54</td><td>It wiped two worktops and prepared the tray, with simulated sensor noise and wheel slip</td></tr>
+    <tr><th scope="row">Task 4</th><td>5:32 to 5:50</td><td>It handed over packs on spoken request</td></tr>
+    <tr><th scope="row">All five orders</th><td>14:07</td><td>It completed all five in one session through the Hospital Controller. Steps that had no skill at that time were confirmed automatically</td></tr>
     </tbody>
   </table></div>
 </section>
