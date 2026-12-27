@@ -20,17 +20,17 @@ for f in sorted(glob.glob(M+"*.gltf")):
     if n in("Ceilingp","Door_01","Door_02","Door_03","Door_04","Door_05","Door_06","Door_07","Door_Angio","Door_Ct","Door_lab","entranceDoor_left","entranceDoor_right"):continue
     add(n)
 
-C={0:(.93,.95,.95),1:(.80,.72,.62),2:(.75,.8,.8),3:(.28,.4,.39),4:(.90,.93,.92),5:(.3,.35,.35)}
+C={0:(.93,.95,.95),1:(.80,.72,.62),2:(.75,.8,.8),3:(.2,.27,.36),4:(.90,.93,.92),5:(.2,.27,.36)}
 def at(x,y,deg,z=0):
     m=np.eye(4);a=math.radians(deg);m[:2,:2]=[[math.cos(a),-math.sin(a)],[math.sin(a),math.cos(a)]];m[:3,3]=(x,y,z);return m
 def style(trolley=None):
     for n,c,a,b,k in ACT:
         p=a.GetProperty();p.SetInterpolationToPhong();p.SetAmbient(.45);p.SetDiffuse(.62);p.SetSpecular(.04)
-        if n=="hospital_bed":p.SetColor(.25,.6,.55)
+        if n=="hospital_bed":p.SetColor(.12,.36,.68)
         elif n.startswith("ct_"):p.SetColor(.97,.98,.98)
         elif n=="room_static":p.SetColor(*C[c])
         elif n=="trolly":
-            p.SetColor(.45,.55,.56)
+            p.SetColor(.36,.47,.62)
             if trolley:a.SetPosition(*trolley[:3]);a.SetOrientation(0,0,trolley[3])
             else:a.VisibilityOff()
         else:a.VisibilityOff()

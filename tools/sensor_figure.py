@@ -24,7 +24,7 @@ for t,v,pts,side,y in L:
 ux,uy=X["front"]+330*k,Y+1195*k   # somewhere on the base: the exact places are not known, therefore a ring
 text+=f'<text x="40" y="{uy-12:.0f}">Ultrasonic sensors, in the base</text>'
 lines+=f'<path d="M40 {uy:.1f}H{ux-9:.1f}"/>'
-ring=f'<circle cx="{ux:.1f}" cy="{uy:.1f}" r="9" fill="none" stroke="#d9480f" stroke-width="3"/>'
-o+=f'<g fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".75">{lines}</g><g fill="none" stroke="#d9480f" stroke-width="2">{lines}</g><g fill="#d9480f" stroke="#fff" stroke-width="3">{dots}</g>{ring}<g font-size="27" font-weight="600" fill="#17302e">{text}</g>'
-o+=f'<g font-size="23" fill="#4c6260" text-anchor="middle"><text x="{X["front"]+585*k}" y="990">Front</text><text x="{X["back"]+520*k}" y="990">Rear</text></g></svg>'
+ring=f'<circle cx="{ux:.1f}" cy="{uy:.1f}" r="9" fill="none" stroke="#c72426" stroke-width="3"/>'
+o+=f'<g fill="none" stroke="#fff" stroke-width="5" stroke-opacity=".75">{lines}</g><g fill="none" stroke="#c72426" stroke-width="2">{lines}</g><g fill="#c72426" stroke="#fff" stroke-width="3">{dots}</g>{ring}<g font-size="27" font-weight="600" fill="#16283d">{text}</g>'
+o+=f'<g font-size="23" fill="#4a5a6e" text-anchor="middle"><text x="{X["front"]+585*k}" y="990">Front</text><text x="{X["back"]+520*k}" y="990">Rear</text></g></svg>'
 open(S+"g2-sensors.svg","w").write(o)

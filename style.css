@@ -1,4 +1,4 @@
-:root{--ink:#17302e;--soft:#4c6260;--line:#cddad7;--bg:#fff;--tint:#eaf3f0;--green:#0b6b5d;--orange:#a94a06}
+:root{--ink:#16283d;--soft:#4a5a6e;--line:#d2d8e0;--bg:#fff;--tint:#e5eaf0;--blue:#0046a0;--red:#c72426}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
 body{margin:0;font:1.0625rem/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
@@ -10,23 +10,23 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.015em}
 h3{font-size:1.25rem}
 p,li{max-width:42rem}
 p{margin:0 0 1rem}
-a{color:var(--green)}
-a:focus-visible,video:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+a{color:var(--blue)}
+a:focus-visible,video:focus-visible{outline:3px solid var(--red);outline-offset:3px}
 img,video{display:block;max-width:100%;height:auto;border-radius:6px}
-video{width:100%;background:#1c2422}
+video{width:100%;background:#16283d}
 figure{margin:0}
 figcaption,caption{font-size:.92rem;color:var(--soft);padding-top:.5rem;text-align:left}
 .skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
 .bar{position:sticky;top:0;z-index:5;display:flex;gap:.3rem 1.5rem;align-items:center;justify-content:space-between;padding:.7rem max(1.25rem,calc((100vw - 67.5rem)/2));background:#fff;border-bottom:1px solid var(--line)}
 .bar a{text-decoration:none;color:var(--ink)}
 .bar nav{display:flex;gap:1.3rem;overflow-x:auto}
-.bar nav a:hover{color:var(--green);text-decoration:underline}
+.bar nav a:hover{color:var(--blue);text-decoration:underline}
 .name{font-weight:700;font-size:1.15rem}
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .lead,.intro{font-size:1.18rem}
 .intro{margin-bottom:1.6rem}
-.button{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:.7rem 1.3rem;border-radius:6px;font-weight:600}
-.button:hover{background:#084f45}
+.button{display:inline-block;background:var(--red);color:#fff;text-decoration:none;padding:.7rem 1.3rem;border-radius:6px;font-weight:600}
+.button:hover{background:#a01b1d}
 .note{max-width:none;margin:2.5rem 0 0;padding:1rem 1.25rem;background:var(--tint);border-radius:6px}
 .task{display:grid;grid-template-columns:5fr 6fr;gap:2.5rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--line)}
 .task img{width:100%;aspect-ratio:16/10;object-fit:cover}
@@ -34,8 +34,8 @@ figcaption,caption{font-size:.92rem;color:var(--soft);padding-top:.5rem;text-ali
 .wide img{width:100%}
 .mid{max-width:40rem;margin:2rem 0}
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0}
-.rules div{border-top:4px solid var(--green);padding-top:.7rem}
-.rules div:first-child{border-color:var(--orange)}
+.rules div{border-top:4px solid var(--blue);padding-top:.7rem}
+.rules div:first-child{border-color:var(--red)}
 .rules div:last-child{border-color:var(--ink)}
 dt{font-weight:700}dd{margin:0}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
@@ -70,5 +70,5 @@ address{font-style:normal}
 .robot img{max-height:34rem;width:auto;margin:auto}
 .task+.task{margin-top:0}.wide{margin-bottom:1.5rem}
 footer{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
-footer a{color:#9fe0d3}.credits{font-size:.92rem}
+footer a{color:#b9d2f2}.credits{font-size:.92rem}
 @media(max-width:52rem){footer{grid-template-columns:1fr;gap:1rem}}
