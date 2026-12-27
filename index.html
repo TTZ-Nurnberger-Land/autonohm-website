@@ -21,10 +21,10 @@
 <main id="main">
 <section class="hero" id="top">
   <div>
-    <h1>One robot to lend a hand in the hospital</h1>
-    <p class="lead">Nurses walk long distances every day to fetch material, push beds and bring patients to their examinations. We teach a humanoid robot to take over some of these trips, so that staff have more time for patients.</p>
+    <h1>A humanoid robot for hospital work</h1>
+    <p class="lead">It guides patients to the scanner, brings samples to the laboratory, prepares the operating room and hands over sterile packs.</p>
     <p>AutonOHM is the robotics team of Technische Hochschule Nürnberg. We are preparing for the Healthcare Challenge at RoboCup 2027.</p>
-    <p><a class="button" href="#perception">See how it perceives people</a></p>
+    <p><a class="button" href="#perception">How it perceives people</a></p>
   </div>
   <figure>
     <img src="assets/hero.jpg" width="1440" height="900" alt="Rendering of the humanoid robot in the waiting area of a hospital, chairs in the background">
@@ -102,32 +102,32 @@
     <tr><th scope="row">Microphones</th><td>Built into the robot</td><td>–</td><td>Talking with patients and staff</td></tr>
     </tbody>
   </table></div>
-  <p class="after">The robot also has a stereo camera in the head and eight ultrasonic sensors in the base, which we do not use yet. Ultrasound is a useful addition in a hospital: it can detect glass walls and glass doors, which lidars and cameras easily miss.</p>
+  <p class="after">The robot also has a stereo camera in the head and eight ultrasonic sensors in the base, which we do not use yet. Ultrasound also detects glass walls, which lidars and cameras easily miss.</p>
 </section>
 
 <section id="perception">
-  <h2>Perception: how the robot understands the room</h2>
-  <p class="intro">A hospital changes all the time: people walk by, doors close, items lie somewhere else. The robot therefore combines its cameras and lidars to answer three questions: who is around me, what lies in front of me, and where am I?</p>
+  <h2>Perception</h2>
+  <p class="intro">The robot combines cameras and lidars to detect people, recognise items and find its position.</p>
   <figure class="mid">
     <img src="assets/sensors.svg" loading="lazy" width="640" height="520" alt="Robot from above: the head camera covers 93 degrees ahead, three fisheye cameras cover left, right and rear, two lidars measure all around">
     <figcaption>The cameras and lidars together see all around the robot (view from above, not to scale).</figcaption>
   </figure>
 
-  <h3 class="gap">Who is around me?</h3>
+  <h3 class="gap">People</h3>
   <p>The front camera sees only 93 degrees. We join it with the three fisheye cameras to one picture all around the robot. A neural network finds the people in it and marks their joints, and the lidar measures how far away they are.</p>
-  <p>The colour of the clothes tells staff from patients. As long as the robot is not sure, it treats a person as a patient, which is the careful choice.</p>
+  <p>The colour of the clothes tells staff from patients. As long as the robot is not sure, it treats a person as a patient.</p>
   <p>A tracker follows each person with the lidar for up to 20 seconds after they have left the camera view.</p>
-  <h3 class="gap">What lies in front of me?</h3>
+  <h3 class="gap">Items and surfaces</h3>
   <dl class="rules plain">
     <div><dt>Items</dt><dd>The depth image shows the tabletop as a plane. Whatever stands out is measured and recognised by its size and shape</dd></div>
     <div><dt>Labels</dt><dd>The wrist camera reads the print on sterile packs, so packs that look alike are not mixed up</dd></div>
-    <div><dt>Own work</dt><dd>The robot looks again after each job: is the surface clean, is the load complete, are the shoes off?</dd></div>
+    <div><dt>Check</dt><dd>The camera checks whether surfaces are clean, the load is complete and the patient's shoes are off</dd></div>
   </dl>
-  <h3 class="gap">Where am I?</h3>
+  <h3 class="gap">Map and position</h3>
 
       <p>The robot explores an unknown building on its own and draws a map with its lidars. Later it finds its position on this map and compares it with what it sees at floor and shoulder height. This way it notices tabletops as well as chair legs.</p>
       <p>The noise of real lidars makes doors look narrower than they are. We simulate this noise and filter it, so that the robot still passes through doors.</p>
-  <h3 class="gap">How well does it work?</h3>
+  <h3 class="gap">Accuracy</h3>
   <p>Measured in simulation, where the true positions are known:</p>
   <dl class="rules plain">
     <div><dt>4 to 13 cm</dt><dd>Median error of the position of people, with three people around the standing robot</dd></div>
@@ -138,22 +138,22 @@
 </section>
 
 <section id="people">
-  <h2>Careful around people</h2>
-  <p class="intro">A patient needs more space than a nurse in a hurry. The robot tells patients and staff apart by their work clothes and drives accordingly.</p>
+  <h2>Safety around people</h2>
+  <p class="intro">The robot keeps more distance from patients than from staff and drives more slowly near them.</p>
   <figure class="mid">
     <img src="assets/distances.svg" loading="lazy" width="640" height="470" alt="Three circles around the robot: 3 metres for patients, 1.5 metres for staff, 0.9 metres for a full stop">
   </figure>
   <dl class="rules">
-    <div><dt>Patient closer than 3 m</dt><dd>At most 0.3 m/s, slower than a walking person</dd></div>
+    <div><dt>Patient closer than 3 m</dt><dd>At most 0.3 m/s</dd></div>
     <div><dt>Staff closer than 1.5 m</dt><dd>At most 0.6 m/s, and staff have the right of way</dd></div>
     <div><dt>Anyone closer than 0.9 m</dt><dd>The robot stands still. After 4 s it says that it is blocked and asks for space</dd></div>
   </dl>
-  <p>Every movement of the base passes through one small program, the base gate, which enforces these limits whatever the rest of the software asks for.</p>
+  <p>All motion commands for the base pass through one node, the base gate, which enforces these limits.</p>
 </section>
 
 <section id="software">
   <h2>Software</h2>
-  <p class="intro">Our software runs on ROS 2, the common open-source framework for robots. Proven packages do the standard work; we develop what a hospital needs on top.</p>
+  <p class="intro">Our software is based on ROS 2. The table shows which packages we use and what we develop ourselves.</p>
   <ol class="flow">
     <li><b>Order</b>The hospital's control system asks for a job, for example “guide the patient to the CT”.</li>
     <li><b>Plan</b>A behaviour tree splits the job into steps and reacts if one fails.</li>
@@ -179,7 +179,7 @@
 
 <section id="packages">
   <h2>Open-source packages we use</h2>
-  <p class="intro">Our work stands on the shoulders of the ROS community. Thank you to everyone who maintains these packages.</p>
+  <p class="intro">ROS packages and other software we use, with their licences.</p>
   <div class="scroll"><table>
     <thead><tr><th scope="col">ROS package</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
     <tbody>
@@ -228,17 +228,11 @@
     <tr><th scope="row">All five orders</th><td>14:07</td><td>Completed in one session through the Hospital Controller; steps that had no skill at that time were confirmed automatically</td></tr>
     </tbody>
   </table></div>
-  <h3>What we are working on</h3>
-  <ul>
-    <li>Bringing the skills to the real robot and comparing it with the simulation.</li>
-    <li>Carrying the bottle safely: in our latest test of task 2 with sensor noise it was lost on the way, while the blood sample arrived.</li>
-    <li>Talking to real people. The voices in the simulation are synthetic.</li>
-  </ul>
 </section>
 
 <section id="team">
   <h2>Team</h2>
-  <p class="intro">We are staff, students and a professor of Technische Hochschule Nürnberg Georg Simon Ohm, based at the technology transfer centre (TTZ) Nürnberger Land.</p>
+  <p class="intro">We are staff, students and a professor at Technische Hochschule Nürnberg Georg Simon Ohm, based at the technology transfer centre (TTZ) Nürnberger Land.</p>
   <!-- NAMES: add the members once all have agreed -->
   <div class="split">
     <div>
@@ -246,7 +240,7 @@
       <dl class="record">
         <div><dt>RoboCup@Work</dt><dd>World champion 2017, 2018, 2021 and 2022</dd></div>
         <div><dt>RoboCup Rescue</dt><dd>Winner of the German Open 2015, 2018, 2019 and 2022; world championship final 2016</dd></div>
-        <div><dt>World Robot Summit</dt><dd>3rd place 2018 in Standard Disaster Robotics; Best in Class Mobility and Best in Class Exploration and Mapping 2021</dd></div>
+        <div><dt>World Robot Summit</dt><dd>3rd place 2018 in Standard Disaster Robotics</dd></div>
       </dl>
     </div>
     <div>
