@@ -11,7 +11,7 @@ All pictures are free to publish. Do not add pictures or videos of the official 
 | Files | Source | Licence |
 |---|---|---|
 | `hero`, `arena`, `task1`–`task4` | rooms: [Hospital Controller](https://github.com/Siemens-Healthineers/HOSPITAL-CONTROLLER), © 2026 Siemens Healthineers AG; robot: [Genie Sim](https://github.com/AgibotTech/genie_sim), © AgiBot Inc. (Apache-2.0); rendered with `tools/scene.py` | GPL-3.0-or-later |
-| `robot` | Genie Sim, © AgiBot Inc. | Apache-2.0 |
+| `robot`, `g2-sensors` | Genie Sim, © AgiBot Inc. | Apache-2.0 |
 | `sensors`, `distances` | own drawings | – |
 
 The scripts in `tools/` are GPL-3.0-or-later and need VTK for Python and checkouts of both sources
