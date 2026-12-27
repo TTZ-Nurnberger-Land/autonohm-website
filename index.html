@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutonOHM – RoboCup Healthcare Challenge 2027</title>
+<meta name="description" content="Team AutonOHM of Technische Hochschule Nürnberg prepares one humanoid robot for all four tasks of the RoboCup Healthcare Challenge 2027.">
+<meta property="og:title" content="AutonOHM – RoboCup Healthcare Challenge 2027">
+<meta property="og:description" content="One humanoid robot that guides patients, moves material, cleans the operating room and hands over sterile packs.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="name" href="#top">AutonOHM</a>
+  <nav aria-label="Sections">
+    <a href="#tasks">Tasks</a><a href="#robot">Hardware</a><a href="#perception">Perception</a><a href="#people">Safety</a><a href="#software">Software</a><a href="#packages">Packages</a><a href="#results">Results</a><a href="#team">Team</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div>
+    <h1>One robot to lend a hand in the hospital</h1>
+    <p class="lead">Nurses walk long distances every day to fetch material, push beds and bring patients to their examinations. We teach a humanoid robot to take over some of these trips, so that staff have more time for patients.</p>
+    <p>AutonOHM is the robotics team of Technische Hochschule Nürnberg. We are preparing for the Healthcare Challenge at RoboCup 2027.</p>
+    <p><a class="button" href="#perception">See how it perceives people</a></p>
+  </div>
+  <figure>
+    <img src="assets/hero.jpg" width="1440" height="900" alt="Rendering of the humanoid robot in the waiting area of a hospital, chairs in the background">
+    <figcaption>Our robot in the waiting area of the model hospital (illustration).</figcaption>
+  </figure>
+</section>
+
+<p class="note"><strong>Where we are:</strong> all results on this page come from our simulation. The pictures are illustrations made from 3D models, not photos. The transfer to the real robot has begun; we will add its results here.</p>
+
+<section id="tasks">
+  <h2>Four tasks, one robot</h2>
+  <p class="intro">The challenge takes place in a model hospital with a reception, a scanning room, a laboratory and an operating room. We solve all four tasks with the same robot and without special tools fixed to the furniture.</p>
+  <figure class="wide">
+    <img src="assets/arena.jpg" width="1440" height="1035" loading="lazy" alt="Model hospital from above with scanning room, operating room, corridor, waiting area and laboratory">
+    <figcaption>The model hospital: scanning room at the top left, operating room in front of it, corridor in the middle, waiting area with the robot on the right, laboratory at the front.</figcaption>
+  </figure>
+
+  <article class="task">
+    <img src="assets/task1.jpg" width="1440" height="900" loading="lazy" alt="The robot beside the table of a CT scanner">
+    <div><h3>1. Welcome and guide a patient</h3>
+    <p>The robot finds the patient in the waiting area, asks for the name and leads the way to the scanning room. If the patient falls behind, it slows down, waits and calls. At the scanner it explains how to lie down and checks that the shoes are off.</p></div>
+  </article>
+  <article class="task">
+    <img src="assets/task2.jpg" width="1440" height="900" loading="lazy" alt="The robot behind a trolley in the corridor">
+    <div><h3>2. Move material and people</h3>
+    <p>The robot puts a blood sample, a syringe and a bottle on a trolley and pushes it to the laboratory. It also pushes a patient in a wheelchair. For this it plans robot and wheelchair as one long vehicle and looks ahead for people who cross.</p></div>
+  </article>
+  <article class="task">
+    <img src="assets/task3.jpg" width="1440" height="900" loading="lazy" alt="The robot bends over the operating table">
+    <div><h3>3. Prepare the operating room</h3>
+    <p>The robot wipes two worktops until its camera no longer sees any dirt. Then it lays out the instruments on a tray, each in its own place.</p></div>
+  </article>
+  <article class="task">
+    <img src="assets/task4.jpg" width="1440" height="900" loading="lazy" alt="The robot stands at the operating table with both hands in front of the body">
+    <div><h3>4. Assist during surgery</h3>
+    <p>The surgeon asks for a sterile pack in free words. The robot reads the printed labels, picks the right pack and presents it. If a request is unclear, it asks back.</p></div>
+  </article>
+</section>
+
+<!-- VIDEO: add the YouTube video here -->
+
+<section id="robot">
+  <h2>Hardware</h2>
+  <div class="split">
+    <div>
+      <p>We use the AgiBot G2, a humanoid robot on wheels. It has two arms, a body that moves up and down, and a base that can drive in any direction and turn on the spot.</p>
+      <!-- ROBOT PHOTO: add a photo of the real robot here -->
+      <table>
+        <caption>Manufacturer data</caption>
+        <tr><th scope="row">Height</th><td>1.23 to 1.80 m</td></tr>
+        <tr><th scope="row">Width × length</th><td>0.64 × 0.76 m</td></tr>
+        <tr><th scope="row">Mass</th><td>185 kg</td></tr>
+        <tr><th scope="row">Arms</th><td>2 with 7 joints, 5 kg payload each</td></tr>
+        <tr><th scope="row">Hands</th><td>Two-finger gripper or multi-finger hand</td></tr>
+        <tr><th scope="row">Base</th><td>4 steerable wheels, up to 1.5 m/s; our software drives slower near people</td></tr>
+        <tr><th scope="row">Runtime</th><td>about 4 h, batteries can be swapped</td></tr>
+      </table>
+    </div>
+    <figure class="robot">
+      <img src="assets/robot.jpg" loading="lazy" alt="The AgiBot G2: black head, white body with two arms, base on four wheels">
+      <figcaption>The AgiBot G2 (rendering of the manufacturer's 3D model).</figcaption>
+    </figure>
+  </div>
+  <h3 id="sensors">Sensors and what we use them for</h3>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Sensor</th><th scope="col">Where</th><th scope="col">Data</th><th scope="col">Used for</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">2 3D lidars</th><td>Base, front and rear</td><td>200,000 points/s each, 360° × 59°, up to 40 m, 10 Hz</td><td>Map, position, obstacles, distance to people</td></tr>
+    <tr><th scope="row">Colour and depth camera</th><td>Head</td><td>640 × 400 pixels, 93° wide</td><td>People and their posture, items on tables, dirt on surfaces</td></tr>
+    <tr><th scope="row">3 fisheye cameras</th><td>Head: left, right, rear</td><td>1920 × 1536 pixels, about 200° wide</td><td>People beside and behind the robot</td></tr>
+    <tr><th scope="row">2 colour and depth cameras</th><td>Wrists</td><td>1280 × 1056 pixels, about 107° wide</td><td>Reading labels, close view while gripping</td></tr>
+    <tr><th scope="row">Microphones</th><td>Built into the robot</td><td>–</td><td>Talking with patients and staff</td></tr>
+    </tbody>
+  </table></div>
+  <p class="after">The robot also has a stereo camera and eight ultrasonic sensors, which we do not use yet.</p>
+</section>
+
+<section id="perception">
+  <h2>Perception: how the robot understands the room</h2>
+  <p class="intro">A hospital changes all the time: people walk by, doors close, items lie somewhere else. The robot therefore combines its cameras and lidars to answer three questions: who is around me, what lies in front of me, and where am I?</p>
+  <figure class="mid">
+    <img src="assets/sensors.svg" loading="lazy" width="640" height="520" alt="Robot from above: the head camera covers 93 degrees ahead, three fisheye cameras cover left, right and rear, two lidars measure all around">
+    <figcaption>The cameras and lidars together see all around the robot (view from above, not to scale).</figcaption>
+  </figure>
+
+  <h3 class="gap">Who is around me?</h3>
+  <p>The front camera sees only 93 degrees. We join it with the three fisheye cameras to one picture all around the robot. A neural network finds the people in it and marks their joints, and the lidar measures how far away they are.</p>
+  <p>The colour of the clothes tells staff from patients. As long as the robot is not sure, it treats a person as a patient, which is the careful choice.</p>
+  <p>A tracker follows each person with the lidar for up to 20 seconds after they have left the camera view.</p>
+  <h3 class="gap">What lies in front of me?</h3>
+  <dl class="rules plain">
+    <div><dt>Items</dt><dd>The depth image shows the tabletop as a plane. Whatever stands out is measured and recognised by its size and shape</dd></div>
+    <div><dt>Labels</dt><dd>The wrist camera reads the print on sterile packs, so packs that look alike are not mixed up</dd></div>
+    <div><dt>Own work</dt><dd>The robot looks again after each job: is the surface clean, is the load complete, are the shoes off?</dd></div>
+  </dl>
+  <h3 class="gap">Where am I?</h3>
+
+      <p>The robot explores an unknown building on its own and draws a map with its lidars. Later it finds its position on this map and compares it with what it sees at floor and shoulder height. This way it notices tabletops as well as chair legs.</p>
+      <p>The noise of real lidars makes doors look narrower than they are. We simulate this noise and filter it, so that the robot still passes through doors.</p>
+  <h3 class="gap">How well does it work?</h3>
+  <p>Measured in simulation, where the true positions are known:</p>
+  <dl class="rules plain">
+    <div><dt>4 to 13 cm</dt><dd>Median error of the position of people, with three people around the standing robot</dd></div>
+    <div><dt>At least 98 %</dt><dd>Of the time, everybody within 2 m was tracked during one run of task 1</dd></div>
+    <div><dt>Within 5 cm</dt><dd>Position of the walls in the map the robot made on its own</dd></div>
+  </dl>
+  <p>The all-round view still has to be tested with the cameras of the real robot.</p>
+</section>
+
+<section id="people">
+  <h2>Careful around people</h2>
+  <p class="intro">A patient needs more space than a nurse in a hurry. The robot tells patients and staff apart by their work clothes and drives accordingly.</p>
+  <figure class="mid">
+    <img src="assets/distances.svg" loading="lazy" width="640" height="470" alt="Three circles around the robot: 3 metres for patients, 1.5 metres for staff, 0.9 metres for a full stop">
+  </figure>
+  <dl class="rules">
+    <div><dt>Patient closer than 3 m</dt><dd>At most 0.3 m/s, slower than a walking person</dd></div>
+    <div><dt>Staff closer than 1.5 m</dt><dd>At most 0.6 m/s, and staff have the right of way</dd></div>
+    <div><dt>Anyone closer than 0.9 m</dt><dd>The robot stands still. After 4 s it says that it is blocked and asks for space</dd></div>
+  </dl>
+  <p>Every movement of the base passes through one small program, the base gate, which enforces these limits whatever the rest of the software asks for.</p>
+</section>
+
+<section id="software">
+  <h2>Software</h2>
+  <p class="intro">Our software runs on ROS 2, the common open-source framework for robots. Proven packages do the standard work; we develop what a hospital needs on top.</p>
+  <ol class="flow">
+    <li><b>Order</b>The hospital's control system asks for a job, for example “guide the patient to the CT”.</li>
+    <li><b>Plan</b>A behaviour tree splits the job into steps and reacts if one fails.</li>
+    <li><b>Skill</b>Separate programs drive, talk, pick, wipe or push.</li>
+    <li><b>Limits</b>The base gate checks speed and distance to people.</li>
+    <li><b>Robot</b>Simulation and real robot offer the same interface.</li>
+  </ol>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Part</th><th scope="col">We build on</th><th scope="col">We develop</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Task logic</th><td>Behavior&shy;Tree.CPP</td><td>Trees for all tasks, connection to the Hospital Controller</td></tr>
+    <tr><th scope="row">Mapping</th><td>slam_toolbox</td><td>Autonomous exploration, named rooms</td></tr>
+    <tr><th scope="row">Navigation</th><td>Nav2</td><td>Door passages, distance to people, base gate</td></tr>
+    <tr><th scope="row">People</th><td>YOLO pose detection</td><td>All-round view, tracking with camera and lidar, staff or patient</td></tr>
+    <tr><th scope="row">Speech</th><td>Whisper, Piper</td><td>Dialogue, matching of names and items</td></tr>
+    <tr><th scope="row">Handling</th><td>Own development</td><td>Finding, gripping and placing items, label reading, wiping, pushing</td></tr>
+    <tr><th scope="row">Simulation</th><td>NVIDIA Isaac Sim, Genie Sim</td><td>Hospital with moving doors, walking people, wheelchair and all 18 items of the rulebook</td></tr>
+    </tbody>
+  </table></div>
+  <!-- CODE: replace this sentence by links to the repositories and the licence once they are public -->
+  <p class="after">The source code is not public yet.</p>
+</section>
+
+<section id="packages">
+  <h2>Open-source packages we use</h2>
+  <p class="intro">Our work stands on the shoulders of the ROS community. Thank you to everyone who maintains these packages.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">ROS package</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="https://github.com/ros2">ROS 2 Jazzy: rclcpp, rclpy, sensor_msgs and others</a></th><td>Framework</td><td>Apache-2.0</td></tr>
+    <tr><th scope="row"><a href="https://github.com/ros-navigation/navigation2">Nav2</a></th><td>Navigation</td><td>Apache-2.0, BSD-3-Clause</td></tr>
+    <tr><th scope="row"><a href="https://github.com/ros-navigation/navigation2/tree/jazzy/nav2_mppi_controller">nav2_mppi_controller</a></th><td>Motion control</td><td>MIT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/SteveMacenski/slam_toolbox">slam_toolbox</a></th><td>Map and position</td><td>LGPL-2.1</td></tr>
+    <tr><th scope="row"><a href="https://github.com/BehaviorTree/BehaviorTree.CPP">BehaviorTree.CPP</a></th><td>Task logic</td><td>MIT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/ros2/geometry2">tf2</a></th><td>Coordinates</td><td>BSD-3-Clause</td></tr>
+    <tr><th scope="row"><a href="https://github.com/ros-perception/vision_msgs">vision_msgs</a></th><td>Detections</td><td>Apache-2.0</td></tr>
+    <tr><th scope="row"><a href="https://github.com/mgonzs13/yolo_ros">yolo_ros</a></th><td>People and posture</td><td>MIT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/mgonzs13/whisper_ros">whisper_ros</a></th><td>Speech recognition</td><td>MIT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/mgonzs13/piper_ros">piper_ros</a></th><td>Speech output</td><td>MIT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/mgonzs13/audio_common">audio_common</a></th><td>Microphone, speaker</td><td>MIT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/moveit/moveit2">MoveIt 2</a></th><td>Arm motion in simulation</td><td>BSD-3-Clause</td></tr>
+    <tr><th scope="row"><a href="https://github.com/ros-controls/ros2_control">ros2_control</a></th><td>Joints in simulation</td><td>Apache-2.0</td></tr>
+    <tr><th scope="row"><a href="https://github.com/ros-drivers/joystick_drivers">joy</a></th><td>Game controller</td><td>BSD</td></tr>
+    <tr><th scope="row"><a href="https://github.com/ros2/rviz">RViz</a></th><td>Display</td><td>BSD</td></tr>
+    <tr><th scope="row"><a href="https://github.com/Siemens-Healthineers/HOSPITAL-CONTROLLER">Hospital Controller</a></th><td>Orders, doors and devices</td><td>GPL-3.0-or-later</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Other software and models</h3>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Name</th><th scope="col">Used for</th><th scope="col">Licence</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="https://github.com/ultralytics/ultralytics">YOLO26 (Ultralytics)</a></th><td>Neural network for people</td><td>AGPL-3.0</td></tr>
+    <tr><th scope="row"><a href="https://github.com/ggml-org/whisper.cpp">whisper.cpp</a></th><td>Speech recognition engine</td><td>MIT</td></tr>
+    <tr><th scope="row"><a href="https://github.com/opencv/opencv">OpenCV</a></th><td>Image processing</td><td>Apache-2.0</td></tr>
+    <tr><th scope="row"><a href="https://github.com/AgibotTech/genie_sim">Genie Sim</a></th><td>Simulation of the robot</td><td>MPL-2.0; robot model Apache-2.0; other assets CC BY-NC-SA 4.0</td></tr>
+    </tbody>
+  </table></div>
+  <p class="after">As of December 2026. The licence texts of the projects apply.</p>
+</section>
+
+<section id="results">
+  <h2>Results in simulation</h2>
+  <p class="intro">Times of single complete runs in December 2026, in real time.</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">Run</th><th scope="col">Time (min:s)</th><th scope="col">What happened</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Task 1</th><td>6:07 to 7:56</td><td>Patient registered by speech and guided to the scanner</td></tr>
+    <tr><th scope="row">Task 2, trolley</th><td>5:56</td><td>Three items loaded and pushed to the laboratory</td></tr>
+    <tr><th scope="row">Task 2, wheelchair</th><td>2:58 to 3:37</td><td>Patient pushed to the destination</td></tr>
+    <tr><th scope="row">Task 3</th><td>6:54</td><td>Two worktops wiped, tray prepared; with sensor noise and wheel slip</td></tr>
+    <tr><th scope="row">Task 4</th><td>5:32 to 5:50</td><td>Packs handed over on spoken request</td></tr>
+    <tr><th scope="row">All five orders</th><td>14:07</td><td>Completed in one session through the Hospital Controller; steps that had no skill at that time were confirmed automatically</td></tr>
+    </tbody>
+  </table></div>
+  <h3>What we are working on</h3>
+  <ul>
+    <li>Bringing the skills to the real robot and comparing it with the simulation.</li>
+    <li>Carrying the bottle safely: in our latest test of task 2 with sensor noise it was lost on the way, while the blood sample arrived.</li>
+    <li>Talking to real people. The voices in the simulation are synthetic.</li>
+  </ul>
+</section>
+
+<section id="team">
+  <h2>Team</h2>
+  <p class="intro">We are staff, students and a professor of Technische Hochschule Nürnberg Georg Simon Ohm, based at the technology transfer centre (TTZ) Nürnberger Land.</p>
+  <!-- NAMES: add the members once all have agreed -->
+  <div class="split">
+    <div>
+      <h3>RoboCup since 2012</h3>
+      <dl class="record">
+        <div><dt>RoboCup@Work</dt><dd>World champion 2017, 2018, 2021 and 2022</dd></div>
+        <div><dt>RoboCup Rescue</dt><dd>Winner of the German Open 2015, 2018, 2019 and 2022; world championship final 2016</dd></div>
+        <div><dt>World Robot Summit</dt><dd>3rd place 2018 in Standard Disaster Robotics; Best in Class Mobility and Best in Class Exploration and Mapping 2021</dd></div>
+      </dl>
+    </div>
+    <div>
+      <h3>Selected publications</h3>
+      <ul class="pubs">
+        <li>Pfitzner, May, Nüchter: <a href="https://doi.org/10.3390/s18051311">Body Weight Estimation for Dose-Finding and Health Monitoring of Lying, Standing and Walking Patients Based on RGB-D Data</a>. Sensors, 2018.</li>
+        <li>Pfitzner et al.: <a href="https://doi.org/10.1109/ICRA.2015.7139593">Libra3D: Body weight estimation for emergency patients in clinical environments with a 3D structured light sensor</a>. ICRA, 2015.</li>
+        <li>Koch et al.: <a href="https://doi.org/10.1109/ICARSC.2015.18">Multi-robot Localization and Mapping Based on Signed Distance Functions</a>. ICARSC, 2015.</li>
+        <li><a href="https://tdp.robocup.org/tdp/2023-tdp-autonohm-robocupindustrial-robocupwork/">Team description RoboCup@Work 2023</a> and <a href="https://tdp.robocup.org/tdp/2023-tdp-autonohm-robocuprescue-robot/">RoboCup Rescue 2023</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div>
+    <h2>Contact</h2>
+    <!-- CONTACT: add the e-mail address of the team -->
+    <address>Team AutonOHM<br>Technische Hochschule Nürnberg Georg Simon Ohm<br>Technologietransferzentrum Nürnberger Land<br>Martin-Luther-Str. 12<br>91207 Lauf a. d. Pegnitz, Germany</address>
+  </div>
+  <div class="credits">
+    <h3>Picture credits</h3>
+    <p>Rooms: 3D model from the <a href="https://github.com/Siemens-Healthineers/HOSPITAL-CONTROLLER">Hospital Controller</a>, © 2026 Siemens Healthineers AG, GPL-3.0-or-later. Robot: 3D model from <a href="https://github.com/AgibotTech/genie_sim">Genie Sim</a>, © AgiBot Inc., Apache-2.0. Colours changed, rendered by AutonOHM; the pictures of the rooms are available under GPL-3.0-or-later.</p>
+    <p>This is an independent page of the team. It is not published by Siemens Healthineers or AgiBot.</p>
+  </div>
+  <!-- LEGAL: add links to the legal notice (Impressum) and privacy policy -->
+</footer>
+</body>
+</html>

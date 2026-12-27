@@ -1,0 +1,74 @@
+:root{--ink:#17302e;--soft:#4c6260;--line:#cddad7;--bg:#fff;--tint:#eaf3f0;--green:#0b6b5d;--orange:#a94a06}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+body{margin:0;font:1.0625rem/1.6 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:70rem;margin:auto;padding:0 1.25rem}
+section{padding:3.5rem 0 0}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .8rem}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);letter-spacing:-.025em}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.015em}
+h3{font-size:1.25rem}
+p,li{max-width:42rem}
+p{margin:0 0 1rem}
+a{color:var(--green)}
+a:focus-visible,video:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+img,video{display:block;max-width:100%;height:auto;border-radius:6px}
+video{width:100%;background:#1c2422}
+figure{margin:0}
+figcaption,caption{font-size:.92rem;color:var(--soft);padding-top:.5rem;text-align:left}
+.skip{position:absolute;left:-99rem}.skip:focus{left:1rem;top:1rem;background:#fff;padding:.5rem;z-index:9}
+.bar{position:sticky;top:0;z-index:5;display:flex;gap:.3rem 1.5rem;align-items:center;justify-content:space-between;padding:.7rem max(1.25rem,calc((100vw - 67.5rem)/2));background:#fff;border-bottom:1px solid var(--line)}
+.bar a{text-decoration:none;color:var(--ink)}
+.bar nav{display:flex;gap:1.3rem;overflow-x:auto}
+.bar nav a:hover{color:var(--green);text-decoration:underline}
+.name{font-weight:700;font-size:1.15rem}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.lead,.intro{font-size:1.18rem}
+.intro{margin-bottom:1.6rem}
+.button{display:inline-block;background:var(--green);color:#fff;text-decoration:none;padding:.7rem 1.3rem;border-radius:6px;font-weight:600}
+.button:hover{background:#084f45}
+.note{max-width:none;margin:2.5rem 0 0;padding:1rem 1.25rem;background:var(--tint);border-radius:6px}
+.task{display:grid;grid-template-columns:5fr 6fr;gap:2.5rem;align-items:center;padding:1.5rem 0;border-top:1px solid var(--line)}
+.task img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.task img.top{object-position:top}
+.wide img{width:100%}
+.mid{max-width:40rem;margin:2rem 0}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0}
+.rules div{border-top:4px solid var(--green);padding-top:.7rem}
+.rules div:first-child{border-color:var(--orange)}
+.rules div:last-child{border-color:var(--ink)}
+dt{font-weight:700}dd{margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:.6rem 1.2rem .6rem 0;border-bottom:1px solid var(--line)}
+tbody th{font-weight:600}
+td{font-variant-numeric:tabular-nums}
+.flow{list-style:none;padding:0;margin:0 0 2rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.5rem}
+.flow li{background:var(--tint);padding:1rem;font-size:.97rem;border-radius:6px}
+.flow li:nth-child(4){background:var(--ink);color:#fff}
+.flow b,.names b{display:block}
+.names{list-style:none;padding:0;margin:0 0 2.5rem;display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.record div{margin-bottom:1rem}.record{margin:0}
+.pubs{padding-left:1.1rem;margin:0}.pubs li{margin-bottom:.7rem}
+footer{margin-top:4rem;background:var(--ink);color:#fff;padding:2.5rem max(1.25rem,calc((100vw - 67.5rem)/2))}
+address{font-style:normal}
+@media(max-width:52rem){
+ .bar{flex-direction:column;align-items:flex-start}.bar nav{width:100%}
+ html{scroll-padding-top:6rem}
+ section{padding-top:2.5rem}
+ .hero,.split,.task,.rules{grid-template-columns:1fr;gap:1.3rem}
+ .flow{grid-template-columns:1fr}.names{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.scroll+h3{margin-top:2.2rem}
+@media(max-width:52rem){th,td{padding-right:.7rem;overflow-wrap:break-word}.scroll table{font-size:.88rem}}
+#sensors,.gap{margin-top:2.5rem}
+.after{margin-top:1.2rem}
+.rules.plain{margin:1rem 0 1.5rem}
+.rules.plain div,.rules.plain div:first-child,.rules.plain div:last-child{border-top:1px solid var(--line)}
+.robot img{max-height:34rem;width:auto;margin:auto}
+.task+.task{margin-top:0}.wide{margin-bottom:1.5rem}
+footer{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+footer a{color:#9fe0d3}.credits{font-size:.92rem}
+@media(max-width:52rem){footer{grid-template-columns:1fr;gap:1rem}}
